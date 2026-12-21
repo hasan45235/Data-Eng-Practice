@@ -70,14 +70,31 @@ import pandas as pd
 # print(df)
 
 
-employees = [
-    (1, "Ahmed", 45000, "IT"),
-    (2, "Sara", 55000, "HR"),
-    (3, "Bilal", 60000, "IT"),
-    (4, "Ayesha", 50000, "Finance")
-]
+# employees = [
+#     (1, "Ahmed", 45000, "IT"),
+#     (2, "Sara", 55000, "HR"),
+#     (3, "Bilal", 60000, "IT"),
+#     (4, "Ayesha", 50000, "Finance")
+# ]
 
 
-df = pd.DataFrame(employees, columns=["employee_id", "name", "salary", "depart"])
+# df = pd.DataFrame(employees, columns=["employee_id", "name", "salary", "depart"])
 
-print(df)
+# print(df)
+
+# df = pd.read_csv("employees.csv")
+
+# print(df)
+# print(df.dtypes)
+# print(df.shape)
+
+# df.to_csv("new_employees.csv")
+
+
+# df = pd.read_json("products.json")
+
+# print(df.dtypes)
+
+# df.to_json("new_products.json")
+
+

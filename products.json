@@ -1,0 +1,20 @@
+[
+    {
+        "product_id": 101,
+        "name": "Keyboard",
+        "price": 2500,
+        "category": "Electronics"
+    },
+    {
+        "product_id": 102,
+        "name": "Mouse",
+        "price": 1200,
+        "category": "Electronics"
+    },
+    {
+        "product_id": 103,
+        "name": "Notebook",
+        "price": 300,
+        "category": "Stationery"
+    }
+]
