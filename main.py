@@ -1,4 +1,4 @@
-import pandas as pd 
+import pandas as pd, numpy as np
 
 # customerId = [101, 102, 103, 104]
 # name = ["Ali", "Sarah", "John", "Emma"]
@@ -97,4 +97,47 @@ import pandas as pd
 
 # df.to_json("new_products.json")
 
+
+rng = np.random.default_rng(42)
+
+# n = 10
+# cities = ["Karachi", "Lahore", "Islamabad"]
+
+# df = pd.DataFrame({
+#     "customer_id":np.arange(1,n+1),
+#     "age": rng.integers(18,60,n),
+#     "city": rng.choice(cities,n),
+#     "total_spent": rng.gamma(50,500,n)
+# })
+
+
+
+# print(df)
+
+
+
+
+rng = np.random.default_rng(42)
+
+n = 100000
+
+statuses = ["Completed", "Pending", "Cancelled"]
+
+df = pd.DataFrame({
+    "order_id": np.arange(1, n + 1),
+    "customer_id":rng.integers(1,20000+1,n),
+    "product_id":rng.integers(1,500+1,n),
+    "quantity": rng.integers(1,10+1,n),
+    "unit_price": rng.gamma(10,500,n),
+    "order_status": rng.choice(statuses,n,p=[0.8, 0.1, 0.1]),
+    "order_date": pd.to_datetime("01-01-2026") + pd.to_timedelta(rng.integers(1,(60*60*24*365),n),unit="s")
+})
+
+
+df["total_amount"] = df["quantity"] * df["unit_price"]
+
+df.to_csv("ecommerce_data.csv",index="False")
+
+
+# print(df.to_csv("ecommerce_data.csv"))
 
