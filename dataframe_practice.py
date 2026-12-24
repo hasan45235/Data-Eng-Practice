@@ -190,21 +190,32 @@ rng = np.random.default_rng(42)
 
 
 
-def manipulating_data(path:String, chunksize = 10000):
-  reader = pd.read_csv(
-    path,
-    usecols=["order_id","order_status","total_amount"],
-    dtype={"order_id":"int64","order_status":"category","total_amount":"float32"},
-    chunksize=chunksize
-  )
+# def manipulating_data(path:String, chunksize = 10000):
+#   reader = pd.read_csv(
+#     path,
+#     usecols=["order_id","order_status","total_amount"],
+#     dtype={"order_id":"int64","order_status":"category","total_amount":"float32"},
+#     chunksize=chunksize
+#   )
 
-  records = []
+#   records = []
   
-  for chunk in reader:
-    filtered_records = chunk[chunk["order_status"] == "Completed"].sort_values("total_amount",ascending=False)
-    records.append(filtered_records)
+#   for chunk in reader:
+#     filtered_records = chunk[chunk["order_status"] == "Completed"].sort_values("total_amount",ascending=False)
+#     records.append(filtered_records)
   
-  result = pd.concat(records,ignore_index=True)
-  result.to_csv("completed_orders",index=False)
+#   result = pd.concat(records,ignore_index=True)
+#   result.to_csv("completed_orders",index=False)
 
-manipulating_data("ecommerce_data.csv")  
+# manipulating_data("ecommerce_data.csv")  
+
+
+
+
+
+
+
+
+
+
+
