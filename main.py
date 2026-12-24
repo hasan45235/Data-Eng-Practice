@@ -117,27 +117,94 @@ rng = np.random.default_rng(42)
 
 
 
-rng = np.random.default_rng(42)
+# rng = np.random.default_rng(42)
 
-n = 100000
+# n = 100000
 
-statuses = ["Completed", "Pending", "Cancelled"]
+# statuses = ["Completed", "Pending", "Cancelled"]
 
-df = pd.DataFrame({
-    "order_id": np.arange(1, n + 1),
-    "customer_id":rng.integers(1,20000+1,n),
-    "product_id":rng.integers(1,500+1,n),
-    "quantity": rng.integers(1,10+1,n),
-    "unit_price": rng.gamma(10,500,n),
-    "order_status": rng.choice(statuses,n,p=[0.8, 0.1, 0.1]),
-    "order_date": pd.to_datetime("01-01-2026") + pd.to_timedelta(rng.integers(1,(60*60*24*365),n),unit="s")
-})
-
-
-df["total_amount"] = df["quantity"] * df["unit_price"]
-
-df.to_csv("ecommerce_data.csv",index="False")
+# df = pd.DataFrame({
+#     "order_id": np.arange(1, n + 1),
+#     "customer_id":rng.integers(1,20000+1,n),
+#     "product_id":rng.integers(1,500+1,n),
+#     "quantity": rng.integers(1,10+1,n),
+#     "unit_price": rng.gamma(10,500,n),
+#     "order_status": rng.choice(statuses,n,p=[0.8, 0.1, 0.1]),
+#     "order_date": pd.to_datetime("01-01-2026") + pd.to_timedelta(rng.integers(1,(60*60*24*365),n),unit="s")
+# })
 
 
-# print(df.to_csv("ecommerce_data.csv"))
+# df["total_amount"] = df["quantity"] * df["unit_price"]
 
+# df.to_csv("ecommerce_data.csv",index="False")
+
+# df = pd.read_csv("ecommerce_data.csv", parse_dates=["order_date"])
+
+# print(df.dtypes)
+
+# print("Before: ", df.memory_usage(deep=True).sum()/1e6)
+
+# df["order_id"] = df["order_id"].astype("uint32")
+# df["customer_id"] = df["customer_id"].astype("uint16")
+# df["product_id"] = df["product_id"].astype("uint16")
+# df["quantity"] = df["quantity"].astype("int8")
+# df["unit_price"] = df["unit_price"].astype("float32")
+# df["order_status"] = df["order_status"].astype("category")
+# df["total_amount"] = df["total_amount"].astype("float32")
+
+
+# print("After: ", df.memory_usage(deep=True).sum()/1e6)
+
+# df.to_csv("ecommerce_data.csv")
+
+
+
+# df = pd.read_csv("ecommerce_data.csv", parse_dates=["order_date"])
+
+# df = df.loc[:, ~df.columns.str.startswith("Unnamed")]
+
+# print(df.columns.tolist())
+
+# df.to_csv("ecommerce_data.csv", index=False)
+
+
+
+# def loading_data(path:str, chunksize: int = 100000):
+#     df = pd.DataFrame()
+#     reader = pd.read_csv(
+#       path,
+#       usecols=["order_id","total_amount","order_status"],
+#       dtype={"order_id":"int64","total_amount":"float32","order_status":"category"},
+#       chunksize=chunksize 
+#     )
+#     for chunk in reader:
+#         print(chunk)
+#         df = df.add(chunk,fill_value=None)
+
+#     return df    
+
+    
+
+# print(loading_data("ecommerce_data.csv"))
+
+
+
+
+def manipulating_data(path:String, chunksize = 10000):
+  reader = pd.read_csv(
+    path,
+    usecols=["order_id","order_status","total_amount"],
+    dtype={"order_id":"int64","order_status":"category","total_amount":"float32"},
+    chunksize=chunksize
+  )
+
+  records = []
+  
+  for chunk in reader:
+    filtered_records = chunk[chunk["order_status"] == "Completed"].sort_values("total_amount",ascending=False)
+    records.append(filtered_records)
+  
+  result = pd.concat(records,ignore_index=True)
+  result.to_csv("completed_orders",index=False)
+
+manipulating_data("ecommerce_data.csv")  
