@@ -1,0 +1,3 @@
+{"order_id": 101, "customer": {"name": "Ali", "city": "Karachi"}, "items": [{"product": "Laptop", "price": 80000, "qty": 1}, {"product": "Mouse", "price": 1500, "qty": 2}], "paid": true}
+{"order_id": 102, "customer": {"name": "Sara", "city": "Lahore"}, "items": [{"product": "Keyboard", "price": 3000, "qty": 1}], "paid": false}
+{"order_id": 103, "customer": {"name": "John", "city": "Islamabad"}, "items": [{"product": "Monitor", "price": 25000, "qty": 1}, {"product": "Mouse", "price": 1500, "qty": 1}], "paid": true}
